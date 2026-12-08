@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=(A_j)_{j=1}^p$ and $B=(B_k)_{k=1}^q$ have arbitrary positive finite outcome counts $p,q$. Each effect is positive semidefinite on $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_0}$, and\n$$\n\\sum_j A_j=\\sum_k B_k=I_{d_1}\\otimes\\rho\n$$\nfor a common input density matrix $\\rho$ of trace one, possibly singular.",
+      "id": "common-normalization",
+      "lean_fragment": "(∀ j, (A j).PosSemidef) ∧ ∑ j, A j = Matrix.kronecker (1 : Input d₁) ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Definitions 6, 8 and 9, $R_{\\mathrm t}(A,B)$ is the minimum weight $\\lambda\\in[0,1]$ for which there exist separate noise testers $E=(E_j)$ and $F=(F_k)$ and a joint tester $C=(C_{jk})$ satisfying\n$$\n\\sum_k C_{jk}=(1-\\lambda)A_j+\\lambda E_j,\\qquad\n\\sum_j C_{jk}=(1-\\lambda)B_k+\\lambda F_k.\n$$\nEach of $E,F,C$ is a tester on the same input and output spaces with a normalization state of its own. The feasible weights form a nonempty compact set in these finite dimensions, so their infimum equals the minimum.",
+      "id": "independent-noise",
+      "lean_fragment": "IsTester E ∧ IsTester F ∧ IsTester C ∧\n      (∀ j, ∑ k, C (j, k) = (1 - weight) • A j + weight • E j) ∧\n      (∀ k, ∑ j, C (j, k) = (1 - weight) • B k + weight • F k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of positive input and output dimensions $d_0,d_1$, is the maximum of the incompatibility robustness $R_{\\mathrm t}(A,B)$ over finite-outcome one-step tester pairs with a common normalization state equal to\n$$\nc(d_0,d_1)=\\frac12\\left(1-\\frac1{\\sqrt{d_0d_1}}\\right)?\n$$\nThe conjecture asserts the upper bound $R_{\\mathrm t}(A,B)\\le c(d_0,d_1)$ for every such pair, and equality for the computational and Fourier tester pair in (H5).",
+      "id": "sharp-upper-bound",
+      "lean_fragment": "SedlakTesterMax.robustness A B ≤ SedlakTesterMax.bound d₀ d₁",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the proposed attaining pair, write $D=d_0d_1$, use a computational basis $(|j\\rangle)_{j=0}^{D-1}$ of the joint space, and put\n$$\n|e_k\\rangle=\\frac1{\\sqrt D}\\sum_{j=0}^{D-1}\\exp(2\\pi i jk/D)|j\\rangle,\\qquad\nA_j=\\frac1{d_0}|j\\rangle\\langle j|,\\qquad B_k=\\frac1{d_0}|e_k\\rangle\\langle e_k|.\n$$\nThis pair has common normalization $\\rho=I_{d_0}/d_0$.",
+      "id": "computational-fourier-attainment",
+      "lean_fragment": "SedlakTesterMax.robustness (SedlakTesterMax.computational d₀ d₁)\n      (SedlakTesterMax.fourier d₀ d₁) = SedlakTesterMax.bound d₀ d₁",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1ae51b82add75131c1658d12fb5ccb2e61cd186",
+  "reading": {
+    "en": {
+      "contribution": "The claim gives a sharp bound for arbitrary finite outcome counts and every common input density matrix. The scaled computational and Fourier projectors on the joint input-output space attain equality.",
+      "credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman state the conjecture in Appendix H of arXiv:1511.00976v2. Their Proposition 15 compares tester and canonical POVM robustness. Erkka Haapasalo computed the sharp Weyl pair’s POVM value. The universal independent-noise POVM bound of Sébastien Designolle, Máté Farkas and Jędrzej Kaniewski gives the tester upper bound. A trace inequality for the joint tester gives the matching lower bound for (H5).",
+      "motivation": "The conjecture quantifies the strongest measurement-induced incompatibility of two one-step testers sharing an input normalization state.",
+      "statement": "For every pair of positive input and output dimensions $d_0,d_1$, is the maximum of the incompatibility robustness $R_{\\mathrm t}(A,B)$ over finite-outcome one-step tester pairs with a common normalization state equal to\n$$\nc(d_0,d_1)=\\frac12\\left(1-\\frac1{\\sqrt{d_0d_1}}\\right)?\n$$\nThe conjecture asserts the upper bound $R_{\\mathrm t}(A,B)\\le c(d_0,d_1)$ for every such pair, and equality for the computational and Fourier tester pair in (H5).",
+      "title": "Sedlák–Reitzner–Chiribella–Ziman conjecture on maximal measurement-induced robustness of one-step testers"
+    },
+    "zh": {
+      "contribution": "命题对任意有限正结果数和任意共同输入密度矩阵给出尖锐上界，由联合输入输出空间上缩放后的计算基与 Fourier 基投影取等。",
+      "credit": "Michal Sedlák、Daniel Reitzner、Giulio Chiribella 与 Mário Ziman 在 arXiv:1511.00976v2 附录 H 提出该猜想，并在命题 15 比较测试器与规范 POVM 的鲁棒性。Erkka Haapasalo 算出锐 Weyl 对的 POVM 数值。Sébastien Designolle、Máté Farkas 与 Jędrzej Kaniewski 证明的独立噪声 POVM 普适界给出测试器上界。对联合测试器的迹估计给出 (H5) 的匹配下界。",
+      "motivation": "该猜想定量询问两个单步测试器共用输入归一化态时，测量诱导不相容性的最大值。",
+      "statement": "对任意正输入维数 $d_0$ 和正输出维数 $d_1$，在共用归一化态的有限结果单步测试器对中，不相容鲁棒性 $R_{\\mathrm t}(A,B)$ 的最大值是否等于\n$$\nc(d_0,d_1)=\\frac12\\left(1-\\frac1{\\sqrt{d_0d_1}}\\right)?\n$$\n猜想断言每对这样的测试器均满足 $R_{\\mathrm t}(A,B)\\le c(d_0,d_1)$，并且式 (H5) 的计算基与 Fourier 基测试器对取等。",
+      "title": "Sedlák–Reitzner–Chiribella–Ziman 关于单步测试器测量诱导不相容鲁棒性最大值的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-232918-7911-SedlakTesterMaximalMeasurementRobustness",
+  "review_scope": {
+    "boundary_cases": "Includes singular input states, d₀=1, d₁=1, one-outcome testers, zero effects and the endpoints of the noise interval.",
+    "correspondence": {
+      "conclusion": "The exact sharp upper bound applies to every pair, and the (H5) pair is valid and attains it.",
+      "correspondence": "The final sentence of Appendix H gives the maximum, and the preceding paragraph specifies the pair on the joint input-output space. The feasible-weight minimum equals the infimum used by Lean.",
+      "definitions": "Definitions 1, 6, 8 and 9 and Eqs. (6a–b), (26), (H1)–(H7) match the tester, joint marginals, independent-noise robustness and specified attaining pair.",
+      "hypotheses": "All dimensions and outcome counts are positive. The compared testers have one common input density matrix. Each effect is positive semidefinite.",
+      "reviewer": "site-review-WQPJRCmtssxkX4aaGK39efpTzF8F6gNsFPca3nl9BMM",
+      "scope": "Finite one-step testers with a common normalization I₁ ⊗ ρ. The ancilla-free comparison, the general 1/2 orthogonality question and the POVM extremum are separate questions in the paper.",
+      "source_statement": "arXiv:1511.00976v2, Appendix H, p. 20, the candidate paragraph and final sentence after (H7). Section VI.B places the question under common normalization."
+    },
+    "dependencies": "Pinned Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The frozen target independently elaborates.",
+    "domains": "Finite complex matrices indexed by Fin d₁ × Fin d₀ with positive dimensions, and arbitrary nonempty finite outcome sets.",
+    "nonvacuity": "A valid joint tester supplies marginals for the noises at weight 1. The rank-one basis resolutions give the specified pair in every dimension.",
+    "preparer": "site-publication-d1ae51b82add75131c1658d12fb5ccb2e61cd186",
+    "reviewer": "site-review-WQPJRCmtssxkX4aaGK39efpTzF8F6gNsFPca3nl9BMM",
+    "source_sha256": "a07a6733936568a685f18e10eeb4727325861e395e9a55600d81abc3b561cab6",
+    "target_digest": "51210d3a5185f81a6837d24d1c3032e216f5a50b3e8179c18a170781fb58b97a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michal Sedlák",
+      "Daniel Reitzner",
+      "Giulio Chiribella",
+      "Mário Ziman"
+    ],
+    "locator": "Appendix H, p. 20, immediately after (H7). “We conjecture that the r.h.s. is the maximum amount of measurement-induced incompatibility that can be observed for a process with $d_0$-dimensional input space and $d_1$-dimensional output space.”",
+    "path": "README.md",
+    "prior_credit": "Sedlák, Reitzner, Chiribella and Ziman prove the comparison with canonical POVMs in Proposition 15 and give the upper bound on (H5) in (H7), using Haapasalo's POVM value in (H4). Designolle, Farkas and Kaniewski prove the sharp universal POVM bound for independent noise in (59). It yields the tester upper bound by Proposition 15 on the support of the common normalization state. At (H5), testing the joint marginals against the basis projections and using the trace of a joint tester gives the matching lower bound.",
+    "revision": "d1ae51b82add75131c1658d12fb5ccb2e61cd186",
+    "sha256": "a07a6733936568a685f18e10eeb4727325861e395e9a55600d81abc3b561cab6"
+  },
+  "source_digest": "a07a6733936568a685f18e10eeb4727325861e395e9a55600d81abc3b561cab6",
+  "sources": {
+    "README.md": {
+      "sha256": "a07a6733936568a685f18e10eeb4727325861e395e9a55600d81abc3b561cab6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.LinearAlgebra.Matrix.Kronecker\nimport Mathlib.Analysis.Matrix.Order\n\nopen scoped BigOperators ComplexOrder\n\nabbrev SedlakTesterMax.Input (d₀ : ℕ) := Matrix (Fin d₀) (Fin d₀) ℂ\n\nabbrev SedlakTesterMax.JointIndex (d₀ d₁ : ℕ) := Fin d₁ × Fin d₀\n\nabbrev SedlakTesterMax.Effect (d₀ d₁ : ℕ) :=\n  Matrix (JointIndex d₀ d₁) (JointIndex d₀ d₁) ℂ\n\ndef SedlakTesterMax.IsDensity {d₀ : ℕ} (ρ : Input d₀) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\ndef SedlakTesterMax.HasNormalization {d₀ d₁ : ℕ} {ι : Type} [Fintype ι]\n    (A : ι → Effect d₀ d₁) (ρ : Input d₀) : Prop :=\n  (∀ j, (A j).PosSemidef) ∧ ∑ j, A j = Matrix.kronecker (1 : Input d₁) ρ\n\ndef SedlakTesterMax.IsTester {d₀ d₁ : ℕ} {ι : Type} [Fintype ι]\n    (A : ι → Effect d₀ d₁) : Prop :=\n  ∃ ρ : Input d₀, IsDensity ρ ∧ HasNormalization A ρ\n\n/-- The two mixtures, with independently chosen noise testers, are joint marginals. -/\ndef SedlakTesterMax.CompatibleAt {d₀ d₁ p q : ℕ} (weight : ℝ)\n    (A : Fin p → Effect d₀ d₁) (B : Fin q → Effect d₀ d₁) : Prop :=\n  ∃ (E : Fin p → Effect d₀ d₁) (F : Fin q → Effect d₀ d₁)\n      (C : Fin p × Fin q → Effect d₀ d₁),\n    IsTester E ∧ IsTester F ∧ IsTester C ∧\n      (∀ j, ∑ k, C (j, k) = (1 - weight) • A j + weight • E j) ∧\n      (∀ k, ∑ j, C (j, k) = (1 - weight) • B k + weight • F k)\n\n/-- The infimum of tester noise weights in Definition 9. -/\nnoncomputable def SedlakTesterMax.robustness {d₀ d₁ p q : ℕ}\n    (A : Fin p → Effect d₀ d₁) (B : Fin q → Effect d₀ d₁) : ℝ :=\n  sInf {weight : ℝ | 0 ≤ weight ∧ weight ≤ 1 ∧ CompatibleAt weight A B}\n\n/-- The right-hand side of (H7). -/\nnoncomputable def SedlakTesterMax.bound (d₀ d₁ : ℕ) : ℝ :=\n  (1 - 1 / Real.sqrt (↑(d₁ * d₀) : ℝ)) / 2\n\nnoncomputable def SedlakTesterMax.mixedInput (d₀ : ℕ) : Input d₀ :=\n  ((d₀ : ℝ)⁻¹) • (1 : Input d₀)\n\n/-- Row and column indices use the same enumeration of the input-output basis. -/\nnoncomputable def SedlakTesterMax.computational (d₀ d₁ : ℕ)\n    (k : Fin (d₁ * d₀)) : Effect d₀ d₁ :=\n  ((d₀ : ℝ)⁻¹) • Matrix.diagonal (fun i : JointIndex d₀ d₁ =>\n    if finProdFinEquiv i = k then (1 : ℂ) else 0)\n\n/-- The coordinates of the Fourier basis vector in (H3). -/\nnoncomputable def SedlakTesterMax.fourierVector (d₀ d₁ : ℕ)\n    (k : Fin (d₁ * d₀)) (i : JointIndex d₀ d₁) : ℂ :=\n  ((Real.sqrt (↑(d₁ * d₀) : ℝ) : ℂ)⁻¹) *\n    Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (finProdFinEquiv i).val * k.val /\n      (↑(d₁ * d₀) : ℂ))\n\n/-- The Fourier rank-one effects scaled as in (H5). -/\nnoncomputable def SedlakTesterMax.fourier (d₀ d₁ : ℕ)\n    (k : Fin (d₁ * d₀)) : Effect d₀ d₁ :=\n  ((d₀ : ℝ)⁻¹) • Matrix.of (fun i j =>\n    fourierVector d₀ d₁ k i * star (fourierVector d₀ d₁ k j))\n\n/-- The common-normalization upper bound and the specified attaining pair. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d₀ d₁ : ℕ), 0 < d₀ → 0 < d₁ →\n    (∀ (p q : ℕ), 0 < p → 0 < q →\n      ∀ (A : Fin p → SedlakTesterMax.Effect d₀ d₁)\n        (B : Fin q → SedlakTesterMax.Effect d₀ d₁) (ρ : SedlakTesterMax.Input d₀),\n        SedlakTesterMax.IsDensity ρ →\n        SedlakTesterMax.HasNormalization A ρ →\n        SedlakTesterMax.HasNormalization B ρ →\n        SedlakTesterMax.robustness A B ≤ SedlakTesterMax.bound d₀ d₁) ∧\n    SedlakTesterMax.IsDensity (SedlakTesterMax.mixedInput d₀) ∧\n    SedlakTesterMax.HasNormalization (SedlakTesterMax.computational d₀ d₁)\n      (SedlakTesterMax.mixedInput d₀) ∧\n    SedlakTesterMax.HasNormalization (SedlakTesterMax.fourier d₀ d₁)\n      (SedlakTesterMax.mixedInput d₀) ∧\n    SedlakTesterMax.robustness (SedlakTesterMax.computational d₀ d₁)\n      (SedlakTesterMax.fourier d₀ d₁) = SedlakTesterMax.bound d₀ d₁\n",
+    "state": "preparing",
+    "target_digest": "51210d3a5185f81a6837d24d1c3032e216f5a50b3e8179c18a170781fb58b97a"
+  },
+  "target_id": "proposition"
+}
