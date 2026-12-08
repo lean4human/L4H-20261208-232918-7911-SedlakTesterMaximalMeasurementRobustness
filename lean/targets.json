@@ -24,6 +24,30 @@
           "value": "该最大值定量刻画固定输入输出维数且两测试器共用输入归一化态时，由测量产生的不相容程度上限。"
         }
       },
+      "review": {
+        "boundary_cases": "Includes singular input states, d₀=1, d₁=1, one-outcome testers, zero effects and the endpoints of the noise interval.",
+        "correspondence": {
+          "conclusion": "The exact sharp upper bound applies to every pair, and the (H5) pair is valid and attains it.",
+          "correspondence": "The final sentence of Appendix H gives the maximum, and the preceding paragraph specifies the pair on the joint input-output space. The feasible-weight minimum equals the infimum used by Lean.",
+          "definitions": "Definitions 1, 6, 8 and 9 and Eqs. (6a–b), (26), (H1)–(H7) match the tester, joint marginals, independent-noise robustness and specified attaining pair.",
+          "hypotheses": "All dimensions and outcome counts are positive. The compared testers have one common input density matrix. Each effect is positive semidefinite.",
+          "reviewer": "site-review-WQPJRCmtssxkX4aaGK39efpTzF8F6gNsFPca3nl9BMM",
+          "scope": "Finite one-step testers with a common normalization I₁ ⊗ ρ. The ancilla-free comparison, the general 1/2 orthogonality question and the POVM extremum are separate questions in the paper.",
+          "source_statement": "arXiv:1511.00976v2, Appendix H, p. 20, the candidate paragraph and final sentence after (H7). Section VI.B places the question under common normalization."
+        },
+        "dependencies": "Pinned Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The frozen target independently elaborates.",
+        "domains": "Finite complex matrices indexed by Fin d₁ × Fin d₀ with positive dimensions, and arbitrary nonempty finite outcome sets.",
+        "evidence": {
+          "audit_sha256": "ea3a85e82982b0f202896cf2e9a73265f537cd2fcb7d4fa8c2177200fee5a083",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ae86c75a5c7a59ee5cfd26c86eb969816faeac667fd19687ed5ee05d2f079d2"
+        },
+        "nonvacuity": "A valid joint tester supplies marginals for the noises at weight 1. The rank-one basis resolutions give the specified pair in every dimension.",
+        "preparer": "site-publication-d1ae51b82add75131c1658d12fb5ccb2e61cd186",
+        "reviewer": "site-review-WQPJRCmtssxkX4aaGK39efpTzF8F6gNsFPca3nl9BMM",
+        "source_sha256": "a07a6733936568a685f18e10eeb4727325861e395e9a55600d81abc3b561cab6",
+        "target_digest": "51210d3a5185f81a6837d24d1c3032e216f5a50b3e8179c18a170781fb58b97a"
+      },
       "source": {
         "authors": [
           "Michal Sedlák",
@@ -37,7 +61,7 @@
         "revision": "d1ae51b82add75131c1658d12fb5ccb2e61cd186",
         "sha256": "a07a6733936568a685f18e10eeb4727325861e395e9a55600d81abc3b561cab6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "51210d3a5185f81a6837d24d1c3032e216f5a50b3e8179c18a170781fb58b97a"
     }
   }
