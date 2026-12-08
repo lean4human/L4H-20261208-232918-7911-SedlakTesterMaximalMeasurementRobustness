@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singular density matrices and one-dimensional input or output are admitted.",
+      "clause": "common-normalization",
+      "conclusion": "Both totals are I₁ ⊗ ρ for the same ρ.",
+      "definitions": "Definition 1 and (6a–b) are IsDensity and HasNormalization on Fin d₁ × Fin d₀.",
+      "dependencies": "Positive semidefinite matrices, finite sums, trace and Kronecker product.",
+      "hypotheses": "The effects are positive semidefinite and share one trace-one positive input state.",
+      "nonvacuity": "A tester placing its normalization in one outcome exists for each allowed dimension and count.",
+      "quantifiers": "Every positive input and output dimension and every pair of positive finite outcome counts are included.",
+      "scope_and_credit": "The common-state scope follows §VI.A–B in the assigned version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At λ=0 the original effects determine the required marginals. At positive λ the marginal equations force the two noise states to agree for a common-state pair.",
+      "clause": "independent-noise",
+      "conclusion": "The feasible-weight infimum coincides with the minimum in the paper.",
+      "definitions": "Definitions 6, 8 and 9 are CompatibleAt and robustness. The mixtures are the two joint marginals.",
+      "dependencies": "Finite-dimensional compactness and real infimum.",
+      "hypotheses": "E, F and C are valid testers with individually quantified normalization witnesses.",
+      "nonvacuity": "At λ=1 the marginals of any joint tester give feasible noises. The finite-dimensional witness set is closed and bounded.",
+      "quantifiers": "At each λ in [0,1], the witnesses E, F and C can be chosen for each original pair.",
+      "scope_and_credit": "Definition 8 permits independent tester noise and allows the joint normalization to differ from ρ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is zero for d₁d₀=1. A singular state has canonical measurement space of dimension d₁ rank ρ.",
+      "clause": "sharp-upper-bound",
+      "conclusion": "The displayed number bounds the tester robustness as conjectured after (H7).",
+      "definitions": "The bound is (1 − 1/√(d₁d₀))/2.",
+      "dependencies": "Lean uses the nonnegative real square root. A written proof uses Proposition 15 and the universal POVM bound (59).",
+      "hypotheses": "The original testers share a density matrix. Purity and full rank are both optional.",
+      "nonvacuity": "The claim includes a concrete admissible pair in every dimension.",
+      "quantifiers": "The upper bound holds for all positive dimensions, all positive finite outcome counts and every common-state pair.",
+      "scope_and_credit": "The source proves (H7) for its particular pair. Designolle, Farkas and Kaniewski give the later universal POVM bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At D=1 the two effects are the identity scalar, and this one-outcome pair is compatible.",
+      "clause": "computational-fourier-attainment",
+      "conclusion": "The target requires density, both tester normalizations and attainment of the displayed bound.",
+      "definitions": "Equations (H1)–(H5) specify the scaled computational and Fourier rank-one projectors. The positive Fourier phase uses a common enumeration of the joint basis.",
+      "dependencies": "The matching lower bound uses Pⱼ+Qₖ ≤ (1+D^(-1/2)) I and the joint tester’s total trace d₁.",
+      "hypotheses": "The input normalization is I₀/d₀ for both witnesses.",
+      "nonvacuity": "Orthonormality follows from the roots of unity sum, and each basis resolution of the identity gives a valid tester.",
+      "quantifiers": "Each pair of positive input and output dimensions has the specified D-outcome pair with D=d₁d₀.",
+      "scope_and_credit": "The source proposes the attaining pair and credits Haapasalo for (H4). The trace lower bound covers all admissible tester noise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ae86c75a5c7a59ee5cfd26c86eb969816faeac667fd19687ed5ee05d2f079d2",
+  "repository": "lean4human/L4H-20261208-232918-7911-SedlakTesterMaximalMeasurementRobustness",
+  "reviewer_operation": "site-review-WQPJRCmtssxkX4aaGK39efpTzF8F6gNsFPca3nl9BMM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and formal target preserve the precise Appendix H conjecture in arXiv:1511.00976v2, read with §VI.B and Definitions 1, 6, 8 and 9. The quantifiers cover every common input state, arbitrary finite outcome counts, and each positive input and output dimension. The numerical upper bound and the explicit normalized (H5) pair give the claimed maximum. The infimum is the defining minimum because the feasible weight set is compact and nonempty. The original authors and source version are recorded, and the prior POVM bound and the tester attainment argument are credited separately.",
+  "source_digest": "a07a6733936568a685f18e10eeb4727325861e395e9a55600d81abc3b561cab6",
+  "target_id": "proposition"
+}
