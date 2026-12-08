@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-232918-7911-SedlakTesterMaximalMeasurementRobustness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive input and output dimensions $d_0,d_1$, is the maximum of the incompatibility robustness $R_{\\mathrm t}(A,B)$ over finite-outcome one-step tester pairs with a common normalization state equal to\n$$\nc(d_0,d_1)=\\frac12\\left(1-\\frac1{\\sqrt{d_0d_1}}\\right)?\n$$\nThe conjecture asserts the upper bound $R_{\\mathrm t}(A,B)\\le c(d_0,d_1)$ for every such pair, and equality for the computational and Fourier tester pair in (H5).",
+          "title": "Sedlák–Reitzner–Chiribella–Ziman conjecture on maximal measurement-induced robustness of one-step testers",
+          "value": "The optimum quantifies the strongest incompatibility that can arise from measurements at fixed input and output dimensions when the two testers share their input normalization."
+        },
+        "zh": {
+          "statement": "对任意正输入维数 $d_0$ 和正输出维数 $d_1$，在共用归一化态的有限结果单步测试器对中，不相容鲁棒性 $R_{\\mathrm t}(A,B)$ 的最大值是否等于\n$$\nc(d_0,d_1)=\\frac12\\left(1-\\frac1{\\sqrt{d_0d_1}}\\right)?\n$$\n猜想断言每对这样的测试器均满足 $R_{\\mathrm t}(A,B)\\le c(d_0,d_1)$，并且式 (H5) 的计算基与 Fourier 基测试器对取等。",
+          "title": "Sedlák–Reitzner–Chiribella–Ziman 关于单步测试器测量诱导不相容鲁棒性最大值的猜想",
+          "value": "该最大值定量刻画固定输入输出维数且两测试器共用输入归一化态时，由测量产生的不相容程度上限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michal Sedlák",
+          "Daniel Reitzner",
+          "Giulio Chiribella",
+          "Mário Ziman"
+        ],
+        "locator": "Appendix H, p. 20, immediately after (H7). “We conjecture that the r.h.s. is the maximum amount of measurement-induced incompatibility that can be observed for a process with $d_0$-dimensional input space and $d_1$-dimensional output space.”",
+        "path": "README.md",
+        "prior_credit": "Sedlák, Reitzner, Chiribella and Ziman prove the comparison with canonical POVMs in Proposition 15 and give the upper bound on (H5) in (H7), using Haapasalo's POVM value in (H4). Designolle, Farkas and Kaniewski prove the sharp universal POVM bound for independent noise in (59). It yields the tester upper bound by Proposition 15 on the support of the common normalization state. At (H5), testing the joint marginals against the basis projections and using the trace of a joint tester gives the matching lower bound.",
+        "revision": "d1ae51b82add75131c1658d12fb5ccb2e61cd186",
+        "sha256": "a07a6733936568a685f18e10eeb4727325861e395e9a55600d81abc3b561cab6"
+      },
+      "state": "preparing",
+      "target_digest": "51210d3a5185f81a6837d24d1c3032e216f5a50b3e8179c18a170781fb58b97a"
+    }
+  }
 }
